@@ -1,207 +1,89 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[codz]
-*$py.class
+repeat = True
+confirm = "yes"
+confirm2 = "no"
+yes = "yes"
+no = "no"
+tasks = []         # LIST ALL TASK
 
-# C extensions
-*.so
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+# Start loop
+while repeat == True:
+    password = ""
+    username = ""
+    while username != "user":
+        username = input("Please enter username: ")
+        if username != "user":
+            print("Incorrect username, try again!")
+    while password != "defended":
+        password = input("Enter Password: ")
+        if password != "defended":
+            print("Incorrect password, try again!")
+    print("Access Granted!")
 
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+# MAIN MENU LOOP
+    while repeat == True:
+        print("======= MAIN MENU ======= \n1. Add Task \n2. View task \n3. Delete task \n4. Logout \n5. Exit")
+        while repeat == True:
+            try:
+                user_choice = int(input("Hello, " + username + "! Please choose a number from the main menu: " ))
+                break
+            except ValueError:             # PRINT IF THE USER INPUT WORDS INSTEAD OF NUMBERS
+                print("Invalid input, please enter a NUMBER")
+                
+        if user_choice==1:
+            task = input("Enter task name: ")
+            deadlines = input("Add deadline and date: ")
+            tasks.append({"task": task, "deadlines": deadlines})      # THIS FUNCTION ADDS IT INTO THE LIST 
+            print("=== TASK ADDED SUCCESSFULLY! ===")
 
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py.cover
-.hypothesis/
-.pytest_cache/
-cover/
+        elif user_choice==2:
+            if not tasks:
+                print("=== NO TASKS ADDED! ===")                  # CHECK IF THERE'S A TASK LIST ADDED
+            
+            else:
+                print("=== ALL TASKS LIST ===")
+                for i, task in enumerate(tasks):
+                    print(f"{i+1}. {task["task"]} - {task["deadlines"]}")
 
-# Translations
-*.mo
-*.pot
+        elif user_choice==3:
+            if not tasks:
+                print("=== NO TASKS ADDED TO DELETE! ===")
+            
 
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
+            else:
+                print("=== ALL TASKS LIST! ===")
+                for i, task in enumerate(tasks):
+                    print(f"{i+1}. {task['task']} - {task['deadlines']}")
 
-# Flask stuff:
-instance/
-.webassets-cache
+                try:
+                    while repeat==True:
+                        delete = int(input("Please enter a number to delete: "))
 
-# Scrapy stuff:
-.scrapy
+                        if 1 <= delete <= len(tasks):
+                            confirm = input("Are you sure you want to delete this (Yes/No): ").lower()    # VERIFYING IF THE USER WANTS TO DELETE OR NO
+                            if confirm == yes:
+                                removed = tasks.pop(delete - 1)
+                                print(f"{delete}. {removed['task']} - {removed['deadlines']}, deleted sucessfully!")
+                                break
 
-# Sphinx documentation
-docs/_build/
+                            elif confirm2 == no:
+                                print("Deletion Canceled!")
+                                break
+                        else:
+                            print("Invalid choices, try again!")
+                                
+                except ValueError:
+                    print("Invalid choices, please enter a NUMBER")
 
-# PyBuilder
-.pybuilder/
-target/
 
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
-
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-#Pipfile.lock
-
-# UV
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#uv.lock
-
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-#poetry.lock
-#poetry.toml
-
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
-#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
-#pdm.lock
-#pdm.toml
-.pdm-python
-.pdm-build/
-
-# pixi
-#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
-#pixi.lock
-#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
-#   in the .venv directory. It is recommended not to include this directory in version control.
-.pixi
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
-.env
-.envrc
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# Spyder project settings
-.spyderproject
-.spyproject
-
-# Rope project settings
-.ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
-
-# Abstra
-# Abstra is an AI-powered process automation framework.
-# Ignore directories containing user credentials, local state, and settings.
-# Learn more at https://abstra.io/docs
-.abstra/
-
-# Visual Studio Code
-#  Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore 
-#  that can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#  and can be added to the global gitignore or merged into this file. However, if you prefer, 
-#  you could uncomment the following to ignore the entire vscode folder
-# .vscode/
-
-# Ruff stuff:
-.ruff_cache/
-
-# PyPI configuration file
-.pypirc
-
-# Cursor
-#  Cursor is an AI-powered code editor. `.cursorignore` specifies files/directories to
-#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
-#  refer to https://docs.cursor.com/context/ignore-files
-.cursorignore
-.cursorindexingignore
-
-# Marimo
-marimo/_static/
-marimo/_lsp/
-__marimo__/
+        elif user_choice==4:
+            print("Logout.. Returning to start!")
+            break
+    
+        elif user_choice==5:
+            print("Thank you for your time!")        # END OF THE SYSTEM
+            exit()
+         
+        else:
+            print("Invalid input, try again!")
